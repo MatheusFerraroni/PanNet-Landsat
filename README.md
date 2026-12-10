@@ -1,17 +1,19 @@
-# PanNet-Landsat
-Implementation of PanNet by Chainer. Landsat 8 images are used in this repository.  
+# PanNet on Landsat 8
 
-|Original RGB (resolution: 30m)|Pansharpened by PanNet (resolution: 15m)|
+Pansharpening uses the spatial detail of a panchromatic band to sharpen lower-resolution color bands. This fork of [oyam/PanNet-Landsat](https://github.com/oyam/PanNet-Landsat) contains a Chainer implementation and the following example from the original project.
+
+| RGB composite, 30 m | PanNet reconstruction, 15 m |
 |---|---|
-|![overview](imgs/gdal_merged_original.png)|![overview](imgs/pansharpened_by_pannet.png)|  
+| ![Original Landsat RGB composite](imgs/gdal_merged_original.png) | ![Pansharpened color image](imgs/pansharpened_by_pannet.png) |
 
-Original RGB image is created by gdal_merge. Both images are screenshots of QGIS on my laptop.
+The original author combined the RGB bands with `gdal_merge` and captured both views in QGIS. The right image estimates color at a finer grid spacing.
 
-### Architecture of PanNet
-![overview](imgs/architecture.png)
+## From patches to an image
 
-### Demo on Google Colab
-Please see [examples/demo_on_colab.ipynb](https://github.com/oyam/PanNet-landsat/blob/master/examples/demo_on_colab.ipynb)
+[The network](pannet.py) implements the architecture below. [Training](train.py) and [prediction](predict.py) use Landsat patches. The prediction script loads a Chainer checkpoint and supports evaluation at reduced scale.
 
-### References
-* PanNet: A deep network architecture for pan-sharpening   http://openaccess.thecvf.com/content_iccv_2017/html/Yang_PanNet_A_Deep_ICCV_2017_paper.html
+![PanNet network architecture](imgs/architecture.png)
+
+The [original Colab notebook](examples/demo_on_colab.ipynb) illustrates the workflow. Check the legacy Landsat download endpoints and Chainer environment before running it. Model weights are supplied separately by the user.
+
+The method comes from Yang et al., [PanNet, a deep network architecture for pan-sharpening](https://openaccess.thecvf.com/content_iccv_2017/html/Yang_PanNet_A_Deep_ICCV_2017_paper.html), ICCV 2017. See the [implementation license](LICENSE).
